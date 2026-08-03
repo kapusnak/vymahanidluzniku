@@ -1,0 +1,28 @@
+# Legacy WordPress export — local only, never commit
+wp-content
+wp-content/
+
+# macOS
+.DS_Store
+
+# dependencies & Next.js build output
+node_modules/
+.next/
+out/
+
+# environment
+.env
+.env*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

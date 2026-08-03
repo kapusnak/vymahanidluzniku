@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* Inkasní kancelář — signature green #97bf0c */
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-muted: #5c6470;
+  --color-muted-light: #a4a4a4;
+  --color-card: #ffffff;
+  --color-primary: #97bf0c;
+  --color-primary-hover: #7ea30a;
+  --color-header-tint: rgba(151, 191, 12, 0.1);
+  --color-section-tint: rgba(151, 191, 12, 0.12);
+  --color-contrast-2: #353535;
+  --color-contrast-3: #a4a4a4;
+  --color-surface-cream: #f4f8e6;
+  --color-surface-muted: #eceff3;
+  --color-accent-warm: #f4f8e6;
+  --color-footer: #14170f;
+  --color-cta: #97bf0c;
+  --color-cta-hover: #7ea30a;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --radius-lg: 1rem;
+  --radius-xl: 1rem;
+  --breakpoint-content: 72rem;
+}
+
+@layer base {
+  :root {
+    --vymahani-popup-bottom-mob: 0px;
+    --vymahani-popup-bottom-lg: 1.5rem;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[var(--color-background)] text-[var(--color-foreground)] antialiased text-sm leading-snug md:text-base;
+  }
+
+  @media (max-width: 1023px) {
+    input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select {
+      font-size: max(1rem, 16px);
+    }
+  }
+}
+
+@layer components {
+  .text-body {
+    @apply text-sm leading-snug md:text-base;
+  }
+  .text-body-muted {
+    @apply text-sm leading-snug text-[var(--color-muted)] md:text-base;
+  }
+  .text-body-foreground {
+    @apply text-sm leading-snug text-[var(--color-foreground)] md:text-base;
+  }
+  .text-body-inverse {
+    @apply text-sm leading-snug text-white/90 md:text-base;
+  }
+}
+
+@keyframes slide-in-bottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-slide-in-bottom {
+  animation: slide-in-bottom 0.45s ease-out both;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}

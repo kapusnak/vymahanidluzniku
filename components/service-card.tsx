@@ -1,0 +1,142 @@
+"use client"
+
+import { useEffect, useId, useRef, useState, type ReactNode } from "react"
+import { Check, ChevronDown, type LucideIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+
+export function ServiceCard({
+  icon: Icon,
+  title,
+  short,
+  paragraphs,
+  benefitsTitle,
+  benefits,
+}: {
+  icon: LucideIcon
+  title: string
+  short: string
+  paragraphs: string[]
+  benefitsTitle?: string
+  benefits?: string[]
+}) {
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+  const contentRef = useRef<HTMLDivElement>(null)
+  const [contentHeight, setContentHeight] = useState(0)
+
+  useEffect(() => {
+    const el = contentRef.current
+    if (!el) return
+    const update = () => setContentHeight(el.scrollHeight)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className="flex flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
+      <div className="flex items-start gap-4">
+        <div
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-section-tint)] text-[var(--color-primary)]"
+          aria-hidden
+        >
+          <Icon className="h-6 w-6" strokeWidth={2} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-[family-name:var(--font-instrument)] text-lg font-semibold leading-snug text-[var(--color-contrast-2)]">
+            {title}
+          </h3>
+          <p className="mt-2 text-body-muted">{short}</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-medium text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
+      >
+        {open ? "Skrýt" : "Více informací"}
+        <ChevronDown
+          className={cn(
+            "h-4 w-4 transition-transform duration-300 ease-out motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+          aria-hidden
+          strokeWidth={2.25}
+        />
+      </button>
+
+      <div
+        id={panelId}
+        role="region"
+        style={{ maxHeight: open ? contentHeight : 0 }}
+        className="overflow-hidden transition-[max-height] duration-300 ease-out motion-reduce:transition-none"
+      >
+        <div ref={contentRef} className="space-y-3 pt-4 text-body-muted">
+          {paragraphs.map((p) => (
+            <p key={p.slice(0, 40)}>{p}</p>
+          ))}
+          {benefits && benefits.length > 0 ? (
+            <div className="pt-1">
+              {benefitsTitle ? (
+                <p className="mb-2 font-semibold text-[var(--color-foreground)]">{benefitsTitle}</p>
+              ) : null}
+              <ul className="space-y-2">
+                {benefits.map((b) => (
+                  <li key={b} className="flex gap-2">
+                    <Check
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]"
+                      strokeWidth={2.5}
+                      aria-hidden
+                    />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function BenefitList({ items, className }: { items: string[]; className?: string }) {
+  return (
+    <ul className={cn("space-y-2.5", className)}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-2.5 text-body-foreground">
+          <Check
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]"
+            strokeWidth={2.5}
+            aria-hidden
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function SectionHeading({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <h2
+      className={cn(
+        "font-[family-name:var(--font-instrument)] text-2xl font-semibold text-[var(--color-foreground)] md:text-[2rem]",
+        className,
+      )}
+    >
+      {children}
+    </h2>
+  )
+}
