@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react"
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
 import { Check, ChevronDown, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -35,8 +35,32 @@ export function ServiceCard({
     return () => observer.disconnect()
   }, [])
 
+  const toggle = () => setOpen((v) => !v)
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault()
+      toggle()
+    }
+  }
+
   return (
-    <div className="flex flex-col rounded-2xl bg-white p-7 shadow-[0_10px_36px_-16px_rgba(17,17,17,0.22)] ring-1 ring-black/[0.04] transition-shadow hover:shadow-[0_16px_44px_-16px_rgba(17,17,17,0.28)] sm:p-8">
+    <div
+      role="button"
+      tabIndex={0}
+      aria-expanded={open}
+      aria-controls={panelId}
+      onClick={toggle}
+      onKeyDown={onKeyDown}
+      className={cn(
+        "flex cursor-pointer flex-col rounded-2xl bg-white p-7 ring-1 ring-black/[0.04] transition-[box-shadow,transform,ring-color] duration-300 ease-out motion-reduce:transition-none sm:p-8",
+        "shadow-[0_10px_36px_-16px_rgba(17,17,17,0.22)]",
+        "hover:-translate-y-1.5 hover:shadow-[0_28px_64px_-14px_rgba(17,17,17,0.42)] hover:ring-[var(--color-primary)]/25",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2",
+        open &&
+          "-translate-y-1.5 shadow-[0_28px_64px_-14px_rgba(17,17,17,0.42)] ring-[var(--color-primary)]/25",
+      )}
+    >
       <div className="flex items-start gap-4 sm:gap-5">
         <div
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-section-tint)] text-[var(--color-primary)]"
@@ -52,13 +76,7 @@ export function ServiceCard({
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={panelId}
-        className="mt-6 inline-flex min-h-10 items-center gap-1.5 self-start rounded-lg text-sm font-medium text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
-      >
+      <span className="mt-6 inline-flex min-h-10 items-center gap-1.5 self-start text-sm font-medium text-[var(--color-primary)]">
         {open ? "Skrýt" : "Více informací"}
         <ChevronDown
           className={cn(
@@ -68,7 +86,7 @@ export function ServiceCard({
           aria-hidden
           strokeWidth={2.25}
         />
-      </button>
+      </span>
 
       <div
         id={panelId}
