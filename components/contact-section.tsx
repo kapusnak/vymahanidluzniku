@@ -172,7 +172,7 @@ export function ContactSection() {
                 <div>
                   <p className="text-sm font-medium text-[var(--color-muted)]">Instagram</p>
                   <a
-                    href="https://www.instagram.com/"
+                    href="https://www.instagram.com/inkasni_kancelar/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-0.5 text-body-foreground transition-colors hover:text-[var(--color-primary)]"
