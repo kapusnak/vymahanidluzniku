@@ -183,7 +183,13 @@ export function ContactSection() {
               </li>
             </ul>
 
-            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:gap-6">
+            <div className="flex flex-col items-start gap-3">
+              <div>
+                <p className="text-sm font-medium text-[var(--color-muted)]">QR kontakt</p>
+                <p className="mt-1 max-w-[16rem] text-sm leading-relaxed text-[var(--color-foreground)]/80">
+                  Naskenujte a uložte si naše kontakty do telefonu.
+                </p>
+              </div>
               <div className="rounded-2xl bg-white p-2.5 shadow-[0_10px_36px_-16px_rgba(17,17,17,0.2)] ring-1 ring-black/[0.05]">
                 <Image
                   src="/images/qr-kontakty.jpg"
@@ -192,12 +198,6 @@ export function ContactSection() {
                   height={148}
                   className="rounded-xl"
                 />
-              </div>
-              <div>
-                <p className="text-sm font-medium text-[var(--color-muted)]">QR kontakt</p>
-                <p className="mt-1 max-w-[14rem] text-sm leading-relaxed text-[var(--color-foreground)]/80">
-                  Naskenujte a uložte si naše kontakty do telefonu.
-                </p>
               </div>
             </div>
           </div>
