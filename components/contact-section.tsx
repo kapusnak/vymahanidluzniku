@@ -165,6 +165,22 @@ export function ContactSection() {
                   </div>
                 </div>
               </li>
+              <li className="flex gap-3">
+                <ContactIcon>
+                  <Instagram className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
+                </ContactIcon>
+                <div>
+                  <p className="text-sm font-medium text-[var(--color-muted)]">Instagram</p>
+                  <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 text-body-foreground transition-colors hover:text-[var(--color-primary)]"
+                  >
+                    Sledujte nás
+                  </a>
+                </div>
+              </li>
             </ul>
 
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:gap-6">
@@ -182,16 +198,6 @@ export function ContactSection() {
                 <p className="mt-1 max-w-[14rem] text-sm leading-relaxed text-[var(--color-foreground)]/80">
                   Naskenujte a uložte si naše kontakty do telefonu.
                 </p>
-                <a
-                  href="https://www.instagram.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-foreground)]/75 transition-colors hover:text-[var(--color-primary)]"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-4 w-4" aria-hidden />
-                  Instagram
-                </a>
               </div>
             </div>
           </div>
