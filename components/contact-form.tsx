@@ -14,13 +14,13 @@ import { toFullPhone } from "@/lib/phone-420"
 import { cn } from "@/lib/utils"
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-black/20 bg-white px-4 text-base text-[var(--color-foreground)] shadow-sm outline-none transition-[box-shadow] focus:ring-2 focus:ring-[var(--color-primary)]"
+  "h-12 w-full rounded-xl border-0 bg-white px-4 text-base text-[var(--color-foreground)] shadow-[0_0_0_1px_rgba(17,17,17,0.1)] outline-none transition-[box-shadow] focus:shadow-[0_0_0_2px_var(--color-primary)]"
 
 const phoneInputWrapperClass =
-  "h-12 w-full rounded-xl border border-black/20 bg-white px-4 text-base text-[var(--color-foreground)] shadow-sm outline-none transition-[box-shadow] focus-within:ring-2 focus-within:ring-[var(--color-primary)]"
+  "h-12 w-full rounded-xl border-0 bg-white px-4 text-base text-[var(--color-foreground)] shadow-[0_0_0_1px_rgba(17,17,17,0.1)] outline-none transition-[box-shadow] focus-within:shadow-[0_0_0_2px_var(--color-primary)]"
 
 const textareaClass =
-  "min-h-[120px] w-full resize-y rounded-xl border border-black/20 bg-white px-4 py-3 text-base text-[var(--color-foreground)] shadow-sm outline-none transition-[box-shadow] focus:ring-2 focus:ring-[var(--color-primary)]"
+  "min-h-[120px] w-full resize-y rounded-xl border-0 bg-white px-4 py-3 text-base text-[var(--color-foreground)] shadow-[0_0_0_1px_rgba(17,17,17,0.1)] outline-none transition-[box-shadow] focus:shadow-[0_0_0_2px_var(--color-primary)]"
 
 const contactFormSchema = z
   .object({

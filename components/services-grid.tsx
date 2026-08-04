@@ -73,7 +73,7 @@ const services = [
 
 export function ServicesGrid() {
   return (
-    <div className="mt-10 grid gap-5 sm:grid-cols-2">
+    <div className="mt-12 grid gap-7 sm:grid-cols-2 sm:gap-8">
       {services.map((item) => (
         <ServiceCard
           key={item.title}

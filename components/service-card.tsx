@@ -36,19 +36,19 @@ export function ServiceCard({
   }, [])
 
   return (
-    <div className="flex flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
-      <div className="flex items-start gap-4">
+    <div className="flex flex-col rounded-2xl bg-white p-7 shadow-[0_10px_36px_-16px_rgba(17,17,17,0.22)] ring-1 ring-black/[0.04] transition-shadow hover:shadow-[0_16px_44px_-16px_rgba(17,17,17,0.28)] sm:p-8">
+      <div className="flex items-start gap-4 sm:gap-5">
         <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-section-tint)] text-[var(--color-primary)]"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-section-tint)] text-[var(--color-primary)]"
           aria-hidden
         >
-          <Icon className="h-6 w-6" strokeWidth={2} />
+          <Icon className="h-5 w-5" strokeWidth={1.75} />
         </div>
-        <div className="min-w-0 flex-1">
-          <h3 className="font-[family-name:var(--font-instrument)] text-lg font-semibold leading-snug text-[var(--color-contrast-2)]">
+        <div className="min-w-0 flex-1 pt-0.5">
+          <h3 className="font-[family-name:var(--font-instrument)] text-base font-semibold leading-snug tracking-[0.1px] text-[var(--color-contrast-2)] sm:text-lg">
             {title}
           </h3>
-          <p className="mt-2 text-body-muted">{short}</p>
+          <p className="mt-2.5 text-body-muted">{short}</p>
         </div>
       </div>
 
@@ -57,7 +57,7 @@ export function ServiceCard({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-medium text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
+        className="mt-6 inline-flex min-h-10 items-center gap-1.5 self-start rounded-lg text-sm font-medium text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
       >
         {open ? "Skrýt" : "Více informací"}
         <ChevronDown
@@ -107,11 +107,11 @@ export function ServiceCard({
 
 export function BenefitList({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ul className={cn("space-y-2.5", className)}>
+    <ul className={cn("space-y-3", className)}>
       {items.map((item) => (
-        <li key={item} className="flex gap-2.5 text-body-foreground">
+        <li key={item} className="flex gap-3 text-body-foreground">
           <Check
-            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]"
+            className="mt-1 h-4 w-4 shrink-0 text-[var(--color-primary)]"
             strokeWidth={2.5}
             aria-hidden
           />
@@ -132,7 +132,7 @@ export function SectionHeading({
   return (
     <h2
       className={cn(
-        "font-[family-name:var(--font-instrument)] text-2xl font-semibold text-[var(--color-foreground)] md:text-[2rem]",
+        "font-[family-name:var(--font-instrument)] text-[1.65rem] font-semibold leading-tight tracking-[0.15px] text-[var(--color-foreground)] md:text-[2rem]",
         className,
       )}
     >

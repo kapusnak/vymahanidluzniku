@@ -36,7 +36,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-[var(--color-background)] text-[var(--color-foreground)] antialiased text-sm leading-snug md:text-base;
+    @apply bg-[var(--color-background)] text-[var(--color-foreground)] antialiased text-[0.9375rem] leading-relaxed md:text-base md:leading-normal;
   }
 
   @media (max-width: 1023px) {
@@ -50,16 +50,16 @@
 
 @layer components {
   .text-body {
-    @apply text-sm leading-snug md:text-base;
+    @apply text-[0.9375rem] leading-relaxed md:text-base md:leading-normal;
   }
   .text-body-muted {
-    @apply text-sm leading-snug text-[var(--color-muted)] md:text-base;
+    @apply text-[0.9375rem] leading-relaxed text-[var(--color-muted)] md:text-base md:leading-normal;
   }
   .text-body-foreground {
-    @apply text-sm leading-snug text-[var(--color-foreground)] md:text-base;
+    @apply text-[0.9375rem] leading-relaxed text-[var(--color-foreground)] md:text-base md:leading-normal;
   }
   .text-body-inverse {
-    @apply text-sm leading-snug text-white/90 md:text-base;
+    @apply text-[0.9375rem] leading-relaxed text-white/90 md:text-base md:leading-normal;
   }
 }
 

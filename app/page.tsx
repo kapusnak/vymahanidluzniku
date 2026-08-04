@@ -30,24 +30,24 @@ export default function HomePage() {
           aria-label="Úvod"
         >
           <div
-            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[var(--color-primary)]/15 blur-3xl md:h-96 md:w-96"
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[var(--color-primary)]/10 blur-3xl md:h-96 md:w-96 md:bg-[var(--color-primary)]/15"
             aria-hidden
           />
           <div
-            className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[var(--color-primary)]/10 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-16 h-40 w-40 rounded-full bg-[var(--color-primary)]/8 blur-3xl md:h-48 md:w-48 md:bg-[var(--color-primary)]/10"
             aria-hidden
           />
-          <Container className="relative py-14 md:py-20 lg:py-24">
-            <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_auto] lg:gap-14">
+          <Container className="relative py-12 md:py-20 lg:py-24">
+            <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_auto] lg:gap-14">
               <div>
-                <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/25 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+                <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/20 bg-white/80 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-primary)]">
                   Více než 25 let zkušeností
                 </p>
-                <h1 className="font-[family-name:var(--font-instrument)] text-3xl font-semibold leading-tight tracking-[0.2px] text-[var(--color-foreground)] sm:text-4xl md:text-[2.35rem] md:leading-snug">
-                  Jsme inkasní kancelář s více než 25letou specializací na efektivní vymáhání
-                  pohledávek a optimalizaci cash flow věřitelů.
+                <h1 className="font-[family-name:var(--font-instrument)] text-[1.75rem] font-semibold leading-[1.25] tracking-[0.2px] text-[var(--color-foreground)] sm:text-4xl sm:leading-tight md:text-[2.35rem] md:leading-snug">
+                  Inkasní kancelář specializující se na efektivní vymáhání pohledávek a
+                  optimalizaci cash flow věřitelů
                 </h1>
-                <p className="mt-6 max-w-2xl text-body-muted">
+                <p className="mt-5 max-w-2xl text-body-muted sm:mt-6">
                   Díky našim dlouholetým zkušenostem a spolupráci s podnikatelskými subjekty,
                   finančními institucemi, leasingovými společnostmi, telekomunikačními operátory i
                   jednotlivci jsme vyvinuli osvědčený a efektivní systém vymáhání pohledávek.
@@ -56,25 +56,25 @@ export default function HomePage() {
                   individuálně a s maximálním důrazem na efektivitu a transparentnost celého
                   procesu.
                 </p>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-col gap-3.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-3">
                   <Link
                     href="/#formular"
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[var(--color-primary)] px-7 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)]"
+                    className="inline-flex h-14 w-full items-center justify-center rounded-2xl bg-[var(--color-primary)] px-8 text-[0.9375rem] font-semibold tracking-wide text-white transition-colors hover:bg-[var(--color-primary-hover)] sm:h-12 sm:w-auto sm:rounded-xl sm:px-7 sm:text-sm"
                   >
                     Nezávazná konzultace
                   </Link>
                   <Link
                     href="/#veritele"
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-black/15 bg-white px-7 text-sm font-semibold text-[var(--color-foreground)] transition-colors hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-surface-cream)]"
+                    className="inline-flex h-14 w-full items-center justify-center rounded-2xl bg-white px-8 text-[0.9375rem] font-semibold tracking-wide text-[var(--color-foreground)] shadow-[0_0_0_1px_rgba(17,17,17,0.08)] transition-colors hover:bg-[var(--color-surface-cream)] hover:shadow-[0_0_0_1px_rgba(151,191,12,0.35)] sm:h-12 sm:w-auto sm:rounded-xl sm:px-7 sm:text-sm"
                   >
                     Pro věřitele
                   </Link>
                 </div>
               </div>
 
-              <div className="mx-auto flex flex-col items-center">
-                <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-[6px] border-[var(--color-primary)] bg-white shadow-lg md:h-52 md:w-52">
-                  <span className="font-[family-name:var(--font-instrument)] text-6xl font-bold text-[var(--color-foreground)] md:text-7xl">
+              <div className="mx-auto mt-4 flex flex-col items-center sm:mt-0">
+                <div className="relative flex size-40 items-center justify-center rounded-full border-[5px] border-[var(--color-primary)] bg-white shadow-[0_12px_40px_-16px_rgba(17,17,17,0.35)] md:size-52 md:border-[6px]">
+                  <span className="font-[family-name:var(--font-instrument)] text-5xl font-bold text-[var(--color-foreground)] md:text-7xl">
                     25
                   </span>
                   <Image
@@ -82,10 +82,10 @@ export default function HomePage() {
                     alt=""
                     width={56}
                     height={56}
-                    className="absolute -bottom-2 -right-2 h-14 w-14 rounded-lg object-cover shadow-md"
+                    className="absolute -bottom-1 -right-1 size-12 rounded-lg object-cover shadow-md md:-bottom-2 md:-right-2 md:size-14"
                   />
                 </div>
-                <p className="mt-4 text-center text-sm font-medium text-[var(--color-muted)]">
+                <p className="mt-5 text-center text-sm font-medium leading-relaxed text-[var(--color-muted)]">
                   let specializace
                   <br />
                   na inkaso pohledávek
@@ -96,10 +96,10 @@ export default function HomePage() {
         </section>
 
         {/* Services */}
-        <section id="sluzby" className="bg-white py-14 md:py-20" aria-label="Služby">
+        <section id="sluzby" className="bg-[var(--color-surface-cream)]/35 py-16 md:py-20" aria-label="Služby">
           <Container>
             <SectionHeading className="text-center">Naše služby</SectionHeading>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-body-muted">
+            <p className="mx-auto mt-4 max-w-2xl text-center text-body-muted">
               Komplexní inkaso, odkup pohledávek, upomínkový servis i konsolidace závazků —
               transparentně a s individuálním přístupem.
             </p>
@@ -110,7 +110,7 @@ export default function HomePage() {
         {/* Pro věřitele */}
         <section
           id="veritele"
-          className="bg-[var(--color-section-tint)] py-14 md:py-20"
+          className="bg-[var(--color-section-tint)] py-16 md:py-20"
           aria-label="Pro věřitele"
         >
           <Container>
@@ -150,7 +150,7 @@ export default function HomePage() {
         </section>
 
         {/* Pro dlužníky + form */}
-        <section id="dluznici" className="bg-white py-14 md:py-20" aria-label="Pro dlužníky">
+        <section id="dluznici" className="bg-white py-16 md:py-20" aria-label="Pro dlužníky">
           <Container>
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
               <div>
@@ -161,8 +161,8 @@ export default function HomePage() {
                     nesplněné závazky.
                   </p>
                   <div className="my-6 flex justify-center lg:justify-start">
-                    <div className="inline-block rotate-[-2deg] rounded-md border-[3px] border-red-600 px-5 py-3 text-center">
-                      <span className="font-[family-name:var(--font-instrument)] text-lg font-bold uppercase tracking-wide text-red-600 md:text-xl">
+                    <div className="inline-block rotate-[-2deg] rounded-lg border-[3px] border-red-600 px-6 py-3.5 text-center">
+                      <span className="font-[family-name:var(--font-instrument)] text-base font-bold uppercase tracking-wide text-red-600 sm:text-lg md:text-xl">
                         Upomínka neplatiči
                       </span>
                     </div>
@@ -192,7 +192,7 @@ export default function HomePage() {
                 <p className="mt-2 text-body-muted">
                   Vyplňte formulář — ozveme se a domluvíme další postup.
                 </p>
-                <div className="mt-6 rounded-2xl border border-[var(--color-foreground)]/[0.08] bg-[var(--color-surface-cream)]/40 p-5 shadow-sm sm:p-8">
+                <div className="mt-6 rounded-2xl bg-[var(--color-surface-cream)]/50 p-6 shadow-[0_10px_36px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/[0.04] sm:p-8">
                   <Suspense fallback={null}>
                     <ContactForm />
                   </Suspense>

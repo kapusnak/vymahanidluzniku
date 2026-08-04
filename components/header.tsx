@@ -18,7 +18,7 @@ export function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--color-foreground)]/[0.06] bg-white/95 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image
@@ -64,7 +64,7 @@ export function Header() {
 
       <div
         className={cn(
-          "border-t border-black/[0.06] bg-white md:hidden",
+          "border-t border-[var(--color-foreground)]/[0.06] bg-white md:hidden",
           open ? "block" : "hidden",
         )}
       >
