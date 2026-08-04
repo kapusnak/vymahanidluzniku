@@ -36,7 +36,7 @@ const contactFormSchema = z
       ctx.addIssue({ code: "custom", message: "Zadejte jméno dlužníka.", path: ["debtorName"] })
     }
     if (data.ic.trim().length < 2) {
-      ctx.addIssue({ code: "custom", message: "Zadejte IČ.", path: ["ic"] })
+      ctx.addIssue({ code: "custom", message: "Zadejte vaše IČ.", path: ["ic"] })
     }
     if (data.address.trim().length < 3) {
       ctx.addIssue({ code: "custom", message: "Zadejte adresu.", path: ["address"] })
@@ -52,7 +52,7 @@ const contactFormSchema = z
       ctx.addIssue({ code: "custom", message: "Zadejte platný e-mail.", path: ["email"] })
     }
     if (data.dotaz.trim().length < 5) {
-      ctx.addIssue({ code: "custom", message: "Napište prosím svůj dotaz.", path: ["dotaz"] })
+      ctx.addIssue({ code: "custom", message: "Napište prosím svou zprávu.", path: ["dotaz"] })
     }
   })
 
@@ -143,7 +143,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="debtor-ic" className="mb-1.5 block text-body font-medium text-[var(--color-foreground)]">
-          IČ {requiredStar}
+          Vaše IČ {requiredStar}
         </label>
         <input
           id="debtor-ic"
@@ -213,7 +213,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="debtor-dotaz" className="mb-1.5 block text-body font-medium text-[var(--color-foreground)]">
-          Dotaz {requiredStar}
+          Zpráva {requiredStar}
         </label>
         <textarea id="debtor-dotaz" className={textareaClass} {...form.register("dotaz")} />
         {form.formState.errors.dotaz && (
