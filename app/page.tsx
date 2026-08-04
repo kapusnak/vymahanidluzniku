@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 
 import { ContactForm } from "@/components/contact-form"
+import { ContactSection } from "@/components/contact-section"
 import { Container } from "@/components/container"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
@@ -201,6 +202,8 @@ export default function HomePage() {
             </div>
           </Container>
         </section>
+
+        <ContactSection />
       </main>
       <Footer />
     </>
