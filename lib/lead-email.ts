@@ -175,6 +175,11 @@ function buildNotifyHtml(fields: {
 /** Client confirmation HTML — footer uses this site's brand. */
 function buildClientHtml(fields: {
   debtorName: string
+  ic: string
+  address: string
+  phoneDisplay: string
+  email: string
+  dotaz: string
   isCallback: boolean
 }): string {
   const phoneLines = SITE.phones
@@ -184,10 +189,13 @@ function buildClientHtml(fields: {
     )
     .join("<br>\n      ")
   const contactEmail = SITE.contactEmail
-  const greetingName =
+  const nameDisplay =
     fields.debtorName && fields.debtorName !== PLACEHOLDER
       ? escapeHtml(fields.debtorName)
-      : "pane/paní"
+      : escapeHtml(PLACEHOLDER)
+  const emailDisplay = fields.email
+    ? escapeHtml(fields.email)
+    : escapeHtml(PLACEHOLDER)
 
   return `
 <div style="font-family: system-ui, sans-serif, Arial; font-size: 14px; color: #333333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background-color: #ffffff;">
@@ -200,8 +208,31 @@ function buildClientHtml(fields: {
     <table style="width: 100%; border-collapse: collapse;" role="presentation">
       <tbody>
         <tr>
-          <td style="padding: 5px 0; width: 50%;"><strong>Jméno / dlužník:</strong></td>
-          <td style="padding: 5px 0; text-align: right;">${greetingName}</td>
+          <td style="padding: 5px 0; width: 45%; vertical-align: top;"><strong>Jméno / dlužník:</strong></td>
+          <td style="padding: 5px 0; text-align: right;">${nameDisplay}</td>
+        </tr>
+        <tr>
+          <td style="padding: 5px 0; vertical-align: top;"><strong>Vaše IČ:</strong></td>
+          <td style="padding: 5px 0; text-align: right;">${escapeHtml(fields.ic)}</td>
+        </tr>
+        <tr>
+          <td style="padding: 5px 0; vertical-align: top;"><strong>Adresa:</strong></td>
+          <td style="padding: 5px 0; text-align: right;">${escapeHtml(fields.address)}</td>
+        </tr>
+        <tr>
+          <td style="padding: 5px 0; vertical-align: top;"><strong>Telefon:</strong></td>
+          <td style="padding: 5px 0; text-align: right;">${escapeHtml(fields.phoneDisplay || PLACEHOLDER)}</td>
+        </tr>
+        <tr>
+          <td style="padding: 5px 0; vertical-align: top;"><strong>E-mail:</strong></td>
+          <td style="padding: 5px 0; text-align: right;">${emailDisplay}</td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding: 5px 0; border-top: 1px dashed #cccccc;"></td>
+        </tr>
+        <tr>
+          <td style="padding: 5px 0; vertical-align: top;"><strong>Zpráva:</strong></td>
+          <td style="padding: 5px 0; text-align: right; white-space: pre-wrap;">${escapeHtml(fields.dotaz)}</td>
         </tr>
       </tbody>
     </table>
@@ -282,7 +313,18 @@ export function buildLeadEmails(params: LeadPayload & { ip: string }): BuiltLead
     "",
     `Potvrzujeme, že Vaše ${callback ? "žádost o zpětné volání" : "zpráva"} byla úspěšně přijata. Brzy se s Vámi spojíme.`,
     "",
-    ...(callback ? [] : [`Jméno / dlužník: ${debtorName}`, ""]),
+    ...(callback
+      ? []
+      : [
+          "SHRNUTÍ",
+          `Jméno / dlužník: ${debtorName}`,
+          `Vaše IČ: ${ic}`,
+          `Adresa: ${address}`,
+          `Telefon: ${phoneDisplay}`,
+          `E-mail: ${email || PLACEHOLDER}`,
+          `Zpráva: ${dotaz}`,
+          "",
+        ]),
     "Obvykle se Vám ozveme do 1 pracovního dne (Po–Pá: 8:00 – 17:00).",
     "",
     `Telefon: ${phonesText}`,
@@ -294,6 +336,11 @@ export function buildLeadEmails(params: LeadPayload & { ip: string }): BuiltLead
 
   const clientHtml = buildClientHtml({
     debtorName,
+    ic,
+    address,
+    phoneDisplay,
+    email,
+    dotaz,
     isCallback: callback,
   })
 

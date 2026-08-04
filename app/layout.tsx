@@ -50,7 +50,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="cs" className={`${jost.variable} ${instrumentSans.variable}`}>
+    <html
+      lang="cs"
+      className={`${jost.variable} ${instrumentSans.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-screen font-sans">
         {children}
         <GoogleAnalytics />
