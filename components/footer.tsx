@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[var(--color-footer)] text-white">
-      <Container className="py-10 lg:py-12">
+      <Container className="py-5 lg:py-6">
         <ul className="flex flex-col items-center gap-1.5 sm:flex-row sm:justify-center sm:gap-6">
           <li>
             <Link href="/ochrana-osobnich-udaju" className={linkSubtle}>
@@ -24,8 +24,8 @@ export function Footer() {
           </li>
         </ul>
 
-        <div className="mt-8 space-y-1.5 pt-5 text-center text-xs leading-normal text-white/65">
-          <SectionRule className="mb-5 bg-white/20" />
+        <div className="mt-4 space-y-1.5 pt-3 text-center text-xs leading-normal text-white/65">
+          <SectionRule className="mb-3 bg-white/20" />
           <p className="pt-0.5 text-white/95">
             © {year} Inkasní kancelář / Smart Finvest s.r.o. Všechna práva vyhrazena.
           </p>
