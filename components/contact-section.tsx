@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
-import { Instagram, Mail, MapPin, Phone, User } from "lucide-react"
+import { Instagram, Mail, MapPin, Phone } from "lucide-react"
 
 import { Container } from "@/components/container"
 
@@ -23,16 +23,12 @@ function ContactIcon({ children }: { children: ReactNode }) {
   )
 }
 
-const people = [
+const phones = [
   {
-    name: "Zdeněk Kapušňák",
-    ic: "670 20 283",
     tel: "+420776680720",
     display: "+420 776 680 720",
   },
   {
-    name: "Michal Kapušňák",
-    ic: "680 08 392",
     tel: "+420776075150",
     display: "+420 776 075 150",
   },
@@ -88,23 +84,18 @@ export function ContactSection() {
             </div>
 
             <ul className="space-y-3">
-              {people.map((person) => (
-                <li key={person.tel}>
+              {phones.map((phone) => (
+                <li key={phone.tel}>
                   <a
-                    href={`tel:${person.tel}`}
-                    className="group flex items-start gap-3 rounded-2xl bg-white/70 px-4 py-3.5 shadow-[0_0_0_1px_rgba(17,17,17,0.06)] transition-colors hover:bg-white hover:shadow-[0_0_0_1px_rgba(151,191,12,0.35)]"
+                    href={`tel:${phone.tel}`}
+                    className="group flex items-center gap-3 rounded-2xl bg-white/70 px-4 py-3.5 shadow-[0_0_0_1px_rgba(17,17,17,0.06)] transition-colors hover:bg-white hover:shadow-[0_0_0_1px_rgba(151,191,12,0.35)]"
                   >
                     <ContactIcon>
-                      <User className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
+                      <Phone className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
                     </ContactIcon>
-                    <div className="min-w-0">
-                      <p className="font-semibold text-[var(--color-foreground)]">{person.name}</p>
-                      <p className="mt-0.5 text-sm text-[var(--color-muted)]">IČ {person.ic}</p>
-                      <p className="mt-1 inline-flex items-center gap-1.5 text-body-foreground transition-colors group-hover:text-[var(--color-primary)]">
-                        <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} aria-hidden />
-                        {person.display}
-                      </p>
-                    </div>
+                    <span className="min-w-0 font-semibold text-[var(--color-foreground)] transition-colors group-hover:text-[var(--color-primary)]">
+                      {phone.display}
+                    </span>
                   </a>
                 </li>
               ))}
