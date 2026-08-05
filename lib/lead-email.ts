@@ -19,8 +19,8 @@ const SITE = {
   contactEmail: "info@vymahanidluzniku.cz",
   signOff: "Váš tým Inkasní kanceláře",
   phones: [
-    { tel: "+420776680720", display: "+420 776 680 720", label: "Zdeněk Kapušňák" },
-    { tel: "+420776075150", display: "+420 776 075 150", label: "Michal Kapušňák" },
+    { tel: "+420776680720", display: "+420 776 680 720" },
+    { tel: "+420776075150", display: "+420 776 075 150" },
   ],
 } as const
 
@@ -185,7 +185,7 @@ function buildClientHtml(fields: {
   const phoneLines = SITE.phones
     .map(
       (p) =>
-        `<a style="color: ${ACCENT}; text-decoration: none;" href="tel:${escapeHtml(p.tel)}">${escapeHtml(p.display)}</a> <span style="color:#888;">(${escapeHtml(p.label)})</span>`,
+        `<a style="color: ${ACCENT}; text-decoration: none;" href="tel:${escapeHtml(p.tel)}">${escapeHtml(p.display)}</a>`,
     )
     .join("<br>\n      ")
   const contactEmail = SITE.contactEmail
