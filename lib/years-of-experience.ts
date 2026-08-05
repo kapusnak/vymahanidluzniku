@@ -5,6 +5,10 @@
  * do jiného projektu (Next.js, React, Node, vanilla JS po kompilaci).
  *
  * Výpočet: aktuální kalendářní rok − rok zahájení (např. 2026 − 2000 = 26).
+ *
+ * V Next.js App Router nastavte na stránce / layoutu
+ * `export const revalidate = 86400`, aby se text po Novém roce
+ * přepočítal i bez redeploye (ISR).
  */
 
 /** Rok zahájení činnosti (výchozí pro tento web). */

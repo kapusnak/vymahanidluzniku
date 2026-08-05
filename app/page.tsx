@@ -14,6 +14,9 @@ import {
   getYearsOfExperience,
 } from "@/lib/years-of-experience"
 
+/** Denní ISR — po Novém roce se počet let aktualizuje bez redeploye. */
+export const revalidate = 86400
+
 const veriteleBenefits = [
   "Žádné omezení spodní hranice pro vymáhání pohledávek – postaráme se o pohledávky jakékoli výše",
   "Odměna splatná až po skutečné úhradě dlužníkem – platíte pouze za úspěšné vymožení",

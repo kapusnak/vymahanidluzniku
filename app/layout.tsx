@@ -22,31 +22,37 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 })
 
-const yearsOfExperience = getYearsOfExperience()
-const siteTitle = "Inkasní kancelář | Vymáhání pohledávek – vymahanidluzniku.cz"
-const siteDescription = `Inkasní kancelář s více než ${yearsOfExperience}letou specializací na efektivní vymáhání pohledávek, odkup, upomínkový servis a konsolidaci závazků. Zlín.`
+/** Denní ISR — po Novém roce se počet let aktualizuje bez redeploye. */
+export const revalidate = 86400
 
-export const metadata: Metadata = {
-  metadataBase: getSiteUrlObject(),
-  title: {
-    default: siteTitle,
-    template: "%s | Inkasní kancelář",
-  },
-  description: siteDescription,
-  openGraph: {
-    title: siteTitle,
+const siteTitle = "Inkasní kancelář | Vymáhání pohledávek – vymahanidluzniku.cz"
+
+export function generateMetadata(): Metadata {
+  const yearsOfExperience = getYearsOfExperience()
+  const siteDescription = `Inkasní kancelář s více než ${yearsOfExperience}letou specializací na efektivní vymáhání pohledávek, odkup, upomínkový servis a konsolidaci závazků. Zlín.`
+
+  return {
+    metadataBase: getSiteUrlObject(),
+    title: {
+      default: siteTitle,
+      template: "%s | Inkasní kancelář",
+    },
     description: siteDescription,
-    type: "website",
-    locale: "cs_CZ",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-  },
-  icons: {
-    icon: "/images/puzzle.png",
-  },
+    openGraph: {
+      title: siteTitle,
+      description: siteDescription,
+      type: "website",
+      locale: "cs_CZ",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteTitle,
+      description: siteDescription,
+    },
+    icons: {
+      icon: "/images/puzzle.png",
+    },
+  }
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
