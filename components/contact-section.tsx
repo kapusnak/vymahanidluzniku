@@ -102,41 +102,25 @@ export function ContactSection() {
 
           {/* Contact channels */}
           <div className="space-y-6">
-            <ul className="space-y-5">
-              <li className="flex gap-3">
-                <ContactIcon>
-                  <Phone className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
-                </ContactIcon>
-                <div>
-                  <p className="text-sm font-medium text-[var(--color-muted)]">Telefon</p>
-                  <div className="mt-0.5 flex flex-col gap-0.5">
-                    {phones.map((phone) => (
-                      <a
-                        key={phone.tel}
-                        href={`tel:${phone.tel}`}
-                        className="text-body-foreground transition-colors hover:text-[var(--color-primary)]"
-                      >
-                        {phone.display}
-                      </a>
-                    ))}
-                  </div>
+            <div className="flex gap-3">
+              <ContactIcon>
+                <Phone className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
+              </ContactIcon>
+              <div>
+                <p className="text-sm font-medium text-[var(--color-muted)]">Telefon</p>
+                <div className="mt-0.5 flex flex-col gap-0.5">
+                  {phones.map((phone) => (
+                    <a
+                      key={phone.tel}
+                      href={`tel:${phone.tel}`}
+                      className="text-body-foreground transition-colors hover:text-[var(--color-primary)]"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
                 </div>
-              </li>
-              <li className="flex gap-3">
-                <ContactIcon>
-                  <Mail className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
-                </ContactIcon>
-                <div>
-                  <p className="text-sm font-medium text-[var(--color-muted)]">E-mail</p>
-                  <a
-                    href="mailto:info@vymahanidluzniku.cz"
-                    className="mt-0.5 block text-body-foreground transition-colors hover:text-[var(--color-primary)]"
-                  >
-                    info@vymahanidluzniku.cz
-                  </a>
-                </div>
-              </li>
-            </ul>
+              </div>
+            </div>
 
             <a
               href="https://wa.me/420776680720"
@@ -154,6 +138,21 @@ export function ContactSection() {
                 </span>
               </span>
             </a>
+
+            <div className="flex gap-3">
+              <ContactIcon>
+                <Mail className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
+              </ContactIcon>
+              <div>
+                <p className="text-sm font-medium text-[var(--color-muted)]">E-mail</p>
+                <a
+                  href="mailto:info@vymahanidluzniku.cz"
+                  className="mt-0.5 block text-body-foreground transition-colors hover:text-[var(--color-primary)]"
+                >
+                  info@vymahanidluzniku.cz
+                </a>
+              </div>
+            </div>
 
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
               <div className="flex gap-3">
