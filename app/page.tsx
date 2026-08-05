@@ -9,6 +9,10 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { BenefitList, SectionHeading } from "@/components/service-card"
 import { ServicesGrid } from "@/components/services-grid"
+import {
+  czechYearsWord,
+  getYearsOfExperience,
+} from "@/lib/years-of-experience"
 
 const veriteleBenefits = [
   "Žádné omezení spodní hranice pro vymáhání pohledávek – postaráme se o pohledávky jakékoli výše",
@@ -21,6 +25,8 @@ const veriteleBenefits = [
 ]
 
 export default function HomePage() {
+  const yearsOfExperience = getYearsOfExperience()
+
   return (
     <>
       <Header />
@@ -42,7 +48,7 @@ export default function HomePage() {
             <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_auto] lg:gap-14">
               <div>
                 <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/20 bg-white/80 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-primary)]">
-                  Více než 25 let zkušeností
+                  Více než {yearsOfExperience} {czechYearsWord(yearsOfExperience)} zkušeností
                 </p>
                 <h1 className="font-[family-name:var(--font-instrument)] text-[1.75rem] font-semibold leading-[1.25] tracking-[0.2px] text-[var(--color-foreground)] sm:text-4xl sm:leading-tight md:text-[2.35rem] md:leading-snug">
                   Inkasní kancelář specializující se na efektivní vymáhání pohledávek a
@@ -76,7 +82,7 @@ export default function HomePage() {
               <div className="mx-auto mt-4 flex flex-col items-center sm:mt-0">
                 <div className="relative flex size-40 items-center justify-center rounded-full border-[5px] border-[var(--color-primary)] bg-white shadow-[0_12px_40px_-16px_rgba(17,17,17,0.35)] md:size-52 md:border-[6px]">
                   <span className="font-[family-name:var(--font-instrument)] text-5xl font-bold text-[var(--color-foreground)] md:text-7xl">
-                    25
+                    {yearsOfExperience}
                   </span>
                   <Image
                     src="/images/puzzle.png"

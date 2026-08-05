@@ -5,6 +5,7 @@ import { AppToaster } from "@/components/app-toaster"
 import { BottomChrome } from "@/components/bottom-chrome"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import { getSiteUrlObject } from "@/lib/site-url"
+import { getYearsOfExperience } from "@/lib/years-of-experience"
 
 import "./globals.css"
 
@@ -21,9 +22,9 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 })
 
+const yearsOfExperience = getYearsOfExperience()
 const siteTitle = "Inkasní kancelář | Vymáhání pohledávek – vymahanidluzniku.cz"
-const siteDescription =
-  "Inkasní kancelář s více než 25letou specializací na efektivní vymáhání pohledávek, odkup, upomínkový servis a konsolidaci závazků. Zlín."
+const siteDescription = `Inkasní kancelář s více než ${yearsOfExperience}letou specializací na efektivní vymáhání pohledávek, odkup, upomínkový servis a konsolidaci závazků. Zlín.`
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrlObject(),
