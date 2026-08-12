@@ -61,7 +61,7 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:items-start">
+        <div className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-10 lg:items-start">
           {/* Company card */}
           <div className="rounded-2xl bg-white p-6 shadow-[0_12px_36px_-18px_rgba(17,17,17,0.28)] ring-1 ring-black/[0.06] sm:p-7">
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-5">
@@ -154,41 +154,40 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-              <div className="flex gap-3">
-                <ContactIcon>
-                  <Instagram className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
-                </ContactIcon>
-                <div>
-                  <p className="text-sm font-medium text-[var(--color-muted)]">Instagram</p>
-                  <a
-                    href="https://www.instagram.com/inkasni_kancelar/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-0.5 text-body-foreground transition-colors hover:text-[var(--color-primary)]"
-                  >
-                    Sledujte nás
-                  </a>
-                </div>
+            <div className="flex gap-3">
+              <ContactIcon>
+                <Instagram className="h-[1.125rem] w-[1.125rem]" strokeWidth={2.25} />
+              </ContactIcon>
+              <div>
+                <p className="text-sm font-medium text-[var(--color-muted)]">Instagram</p>
+                <a
+                  href="https://www.instagram.com/inkasni_kancelar/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 text-body-foreground transition-colors hover:text-[var(--color-primary)]"
+                >
+                  Sledujte nás
+                </a>
               </div>
+            </div>
+          </div>
 
-              <div className="flex flex-col items-start gap-3">
-                <div>
-                  <p className="text-sm font-medium text-[var(--color-muted)]">QR kontakt</p>
-                  <p className="mt-1 max-w-[16rem] text-sm leading-relaxed text-[var(--color-foreground)]/80">
-                    Naskenujte a uložte si naše kontakty do telefonu.
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-white p-2.5 shadow-[0_10px_36px_-16px_rgba(17,17,17,0.2)] ring-1 ring-black/[0.05]">
-                  <Image
-                    src="/images/qr-kontakty.jpg"
-                    alt="QR kód – kontakty Inkasní kanceláře"
-                    width={148}
-                    height={148}
-                    className="rounded-xl"
-                  />
-                </div>
-              </div>
+          {/* QR column */}
+          <div className="flex flex-col items-start gap-3 lg:items-end lg:text-right">
+            <div>
+              <p className="text-sm font-medium text-[var(--color-muted)]">QR kontakt</p>
+              <p className="mt-1 max-w-[16rem] text-sm leading-relaxed text-[var(--color-foreground)]/80 lg:ml-auto">
+                Naskenujte a uložte si naše kontakty do telefonu.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white p-2.5 shadow-[0_10px_36px_-16px_rgba(17,17,17,0.2)] ring-1 ring-black/[0.05]">
+              <Image
+                src="/images/qr-kontakty.jpg"
+                alt="QR kód – kontakty Inkasní kanceláře"
+                width={148}
+                height={148}
+                className="rounded-xl"
+              />
             </div>
           </div>
         </div>
