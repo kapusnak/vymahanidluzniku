@@ -82,6 +82,14 @@ export function ContactSection() {
                   Smart Finvest s.r.o.
                 </p>
                 <p className="mt-0.5 text-sm text-[var(--color-muted)]">IČ: 23627000</p>
+                <a
+                  href="https://smartfinvest.cz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-block text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-primary)]"
+                >
+                  smartfinvest.cz
+                </a>
               </div>
             </div>
 
