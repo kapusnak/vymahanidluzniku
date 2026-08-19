@@ -86,7 +86,7 @@ export function ContactSection() {
                   href="https://smartfinvest.cz"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-0.5 inline-block text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-primary)]"
+                  className="mt-0.5 inline-block text-sm text-[var(--color-primary)]"
                 >
                   smartfinvest.cz
                 </a>
