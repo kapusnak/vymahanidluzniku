@@ -279,8 +279,8 @@ export function buildLeadEmails(params: LeadPayload & { ip: string }): BuiltLead
   const domainTag = notifyDomainTag()
 
   const notifySubjectCore = callback
-    ? `Callback – ${phoneDisplay}`
-    : `Nový dotaz – ${debtorName !== PLACEHOLDER ? debtorName : phoneDisplay}`
+    ? `${phoneDisplay} – Callback`
+    : `${debtorName !== PLACEHOLDER ? debtorName : phoneDisplay} – Nový dotaz`
   const notifySubject = `[${domainTag}] ${notifySubjectCore}`
 
   const notifyText = [
