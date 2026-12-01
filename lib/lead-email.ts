@@ -18,18 +18,17 @@ const SITE = {
   brandName: "INKASNÍ KANCELÁŘ",
   contactEmail: "info@vymahanidluzniku.cz",
   signOff: "Váš tým Inkasní kanceláře",
-  phones: [
-    { tel: "+420776680720", display: "+420 776 680 720" },
-    { tel: "+420776075150", display: "+420 776 075 150" },
-  ],
+  phones: ["+420 776 680 720", "+420 776 075 150"],
 } as const
 
 const ACCENT = "#97bf0c"
+const TEXT = "#333333"
 const PLACEHOLDER = "---"
 
 /**
- * Compact E.164-style number for `tel:` links (no spaces).
+ * Compact E.164-style number (no spaces).
  * `+420 728 020 048` → `+420728020048`
+ * Returned as `phoneTel`; e-mails do not emit it as a `tel:` link.
  */
 export function normalizePhoneForTel(phone: string): string {
   const trimmed = phone.trim()
@@ -58,6 +57,50 @@ function escapeHtml(value: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
+}
+
+/**
+ * Phone or e-mail as selectable plain text. No `tel:` / `mailto:` / `sms:` link
+ * and no invisible characters, so a copy-paste stays a clean address or number.
+ */
+function plainContact(value: string): string {
+  return `<span style="color: ${TEXT}; text-decoration: none;">${escapeHtml(value)}</span>`
+}
+
+/** Full document so clients honor format-detection and the Apple data-detector reset. */
+function wrapEmailHtml(inner: string): string {
+  return `<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<style>
+  a[x-apple-data-detectors]:not([href^="http"]),
+  a[x-apple-data-detectors]:not([href^="http"]) * {
+    color: inherit !important;
+    text-decoration: none !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+  a[href^="tel:"],
+  a[href^="sms:"],
+  a[href^="mailto:"] {
+    color: ${TEXT} !important;
+    text-decoration: none !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+</style>
+</head>
+<body style="margin: 0; padding: 0; color: ${TEXT};">
+${inner}
+</body>
+</html>`
 }
 
 function leadSourceUrl(): string {
@@ -103,7 +146,6 @@ export type BuiltLeadEmails = {
 function buildNotifyHtml(fields: {
   source: string
   debtorName: string
-  phoneTel: string
   phoneDisplay: string
   email: string
   ic: string
@@ -111,12 +153,10 @@ function buildNotifyHtml(fields: {
   dotaz: string
   ip: string
 }): string {
-  const emailCell = fields.email
-    ? `<a href="mailto:${escapeHtml(fields.email)}" style="color: ${ACCENT}; text-decoration: none;">${escapeHtml(fields.email)}</a>`
+  const emailCell = fields.email ? plainContact(fields.email) : escapeHtml(PLACEHOLDER)
+  const phoneCell = fields.phoneDisplay
+    ? plainContact(fields.phoneDisplay)
     : escapeHtml(PLACEHOLDER)
-  const phoneCell = fields.phoneTel
-    ? `<a href="tel:${escapeHtml(fields.phoneTel)}" style="color: ${ACCENT}; text-decoration: none;">${escapeHtml(fields.phoneDisplay)}</a>`
-    : escapeHtml(fields.phoneDisplay || PLACEHOLDER)
 
   return `
 <div style="font-family: system-ui, sans-serif, Arial; font-size: 14px; color: #333333; max-width: 450px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background-color: #ffffff;">
@@ -182,19 +222,15 @@ function buildClientHtml(fields: {
   dotaz: string
   isCallback: boolean
 }): string {
-  const phoneLines = SITE.phones
-    .map(
-      (p) =>
-        `<a style="color: ${ACCENT}; text-decoration: none;" href="tel:${escapeHtml(p.tel)}">${escapeHtml(p.display)}</a>`,
-    )
-    .join("<br>\n      ")
+  const phoneLines = SITE.phones.map((display) => plainContact(display)).join("<br>\n      ")
   const contactEmail = SITE.contactEmail
   const nameDisplay =
     fields.debtorName && fields.debtorName !== PLACEHOLDER
       ? escapeHtml(fields.debtorName)
       : escapeHtml(PLACEHOLDER)
-  const emailDisplay = fields.email
-    ? escapeHtml(fields.email)
+  const emailDisplay = fields.email ? plainContact(fields.email) : escapeHtml(PLACEHOLDER)
+  const phoneDisplay = fields.phoneDisplay
+    ? plainContact(fields.phoneDisplay)
     : escapeHtml(PLACEHOLDER)
 
   return `
@@ -221,7 +257,7 @@ function buildClientHtml(fields: {
         </tr>
         <tr>
           <td style="padding: 5px 0; vertical-align: top;"><strong>Telefon:</strong></td>
-          <td style="padding: 5px 0; text-align: right;">${escapeHtml(fields.phoneDisplay || PLACEHOLDER)}</td>
+          <td style="padding: 5px 0; text-align: right;">${phoneDisplay}</td>
         </tr>
         <tr>
           <td style="padding: 5px 0; vertical-align: top;"><strong>E-mail:</strong></td>
@@ -249,7 +285,7 @@ function buildClientHtml(fields: {
     <p style="margin: 5px 0;">📞 Telefon:<br>
       ${phoneLines}
     </p>
-    <p style="margin: 5px 0;">📧 E-mail: <a style="color: ${ACCENT}; text-decoration: none;" href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a></p>
+    <p style="margin: 5px 0;">📧 E-mail: ${plainContact(contactEmail)}</p>
   </div>
   <div style="margin-top: 30px;">
     <p style="margin: 0;">Těšíme se na spolupráci!</p>
@@ -294,20 +330,21 @@ export function buildLeadEmails(params: LeadPayload & { ip: string }): BuiltLead
     `IP adresa: ${ip}`,
   ].join("\n")
 
-  const notifyHtml = buildNotifyHtml({
-    source: sourceDisplay,
-    debtorName,
-    phoneTel: phoneTel || params.phone.trim(),
-    phoneDisplay,
-    email,
-    ic,
-    address,
-    dotaz,
-    ip,
-  })
+  const notifyHtml = wrapEmailHtml(
+    buildNotifyHtml({
+      source: sourceDisplay,
+      debtorName,
+      phoneDisplay,
+      email,
+      ic,
+      address,
+      dotaz,
+      ip,
+    }),
+  )
 
   const clientSubject = `Potvrzení přijetí zprávy – ${SITE.brandName}`
-  const phonesText = SITE.phones.map((p) => p.display).join(" / ")
+  const phonesText = SITE.phones.join(" / ")
   const clientText = [
     "Dobrý den, děkujeme za Vaši zprávu!",
     "",
@@ -334,15 +371,17 @@ export function buildLeadEmails(params: LeadPayload & { ip: string }): BuiltLead
     SITE.signOff,
   ].join("\n")
 
-  const clientHtml = buildClientHtml({
-    debtorName,
-    ic,
-    address,
-    phoneDisplay,
-    email,
-    dotaz,
-    isCallback: callback,
-  })
+  const clientHtml = wrapEmailHtml(
+    buildClientHtml({
+      debtorName,
+      ic,
+      address,
+      phoneDisplay,
+      email,
+      dotaz,
+      isCallback: callback,
+    }),
+  )
 
   return {
     notifySubject,
