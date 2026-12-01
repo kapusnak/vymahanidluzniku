@@ -60,11 +60,13 @@ function escapeHtml(value: string): string {
 }
 
 /**
- * Phone or e-mail as selectable plain text. No `tel:` / `mailto:` / `sms:` link
- * and no invisible characters, so a copy-paste stays a clean address or number.
+ * Phone or e-mail inside one anchor with no `href`.
+ * Clients that autolink (Gmail included) skip text that is already in an `<a>`,
+ * and without `href` the anchor does not open anything. No invisible characters,
+ * so a copy is exactly the number or address.
  */
 function plainContact(value: string): string {
-  return `<span style="color: ${TEXT}; text-decoration: none;">${escapeHtml(value)}</span>`
+  return `<a style="color:${TEXT};text-decoration:none;cursor:text;pointer-events:none;">${escapeHtml(value)}</a>`
 }
 
 /** Full document so clients honor format-detection and the Apple data-detector reset. */
